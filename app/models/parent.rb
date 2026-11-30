@@ -1,2 +1,3 @@
 class Parent < ApplicationRecord
+  has_many :children, dependent: :destroy # when a parent gets deleted, all the children of that parent would also be deleted
 end
