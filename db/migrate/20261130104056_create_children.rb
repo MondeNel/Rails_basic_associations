@@ -3,7 +3,7 @@ class CreateChildren < ActiveRecord::Migration[8.1]
     create_table :children do |t|
       t.string :name
       t.integer :age
-      t.references :parent, null: false, foreign_key: true
+      t.belongs_to :parent, null: false, foreign_key: true
 
       t.timestamps
     end
