@@ -1,9 +1,12 @@
 <%= turbo_stream_from "children" %>
 <h1>All Children</h1>
 
-<%= link_to "New Child", new_child_path %> |
-<%= link_to "View All Parents", parents_path %> |
-<%= link_to "Back to Grandparents", grandparents_path %>
+<div class="actions">
+  <%= link_to "+ New Child", new_child_path, class: "btn btn-primary" %>
+  <%= link_to "View All Parents", parents_path, class: "btn btn-secondary" %>
+  <%= link_to "Back to Grandparents", grandparents_path, class: "btn btn-secondary" %>
+</div>
+
 
 <ul>
   <% @children.each do |child| %>

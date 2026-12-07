@@ -97,3 +97,74 @@ main a:hover {
 a[data-turbo-method="delete"] {
   color: #dc2626;
 }
+
+
+/* Action buttons like "New Grandparent", "New Parent", "New Child" */
+main a.button {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  background: #16a34a;
+  color: #ffffff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+main a.button:hover {
+  background: #15803d;
+  text-decoration: none;
+}
+
+
+/* Action bar spacing */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Base button styling */
+main a.btn {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+main a.btn:hover {
+  text-decoration: none;
+}
+
+/* Green primary button (+ New ...) */
+main a.btn-primary {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+main a.btn-primary:hover {
+  background: #15803d;
+}
+
+/* Subtle gray secondary button (View All / Back / Edit) */
+main a.btn-secondary {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+main a.btn-secondary:hover {
+  background: #d1d5db;
+}
+
+/* Red danger button (Delete) */
+main a.btn-danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+main a.btn-danger:hover {
+  background: #fecaca;
+}
