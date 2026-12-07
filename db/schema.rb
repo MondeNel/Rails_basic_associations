@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_123745) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_130415) do
   create_table "children", force: :cascade do |t|
     t.string "name"
     t.integer "age"
@@ -36,6 +36,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_123745) do
     t.index ["grandparent_id"], name: "index_parents_on_grandparent_id"
   end
 
+  create_table "people", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "age"
+    t.string "role", null: false
+    t.integer "parent_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["parent_id"], name: "index_people_on_parent_id"
+  end
+
   add_foreign_key "children", "parents"
   add_foreign_key "parents", "grandparents"
+  add_foreign_key "people", "people", column: "parent_id"
 end
