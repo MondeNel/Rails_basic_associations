@@ -1,12 +1,15 @@
 class ParentsController < ApplicationController
+  # List all parents
   def index
     @parents = Parent.all
   end
 
+  # Show one parent
   def show
     @parent = Parent.find(params[:id])
   end
 
+  # Render form (under a grandparent if provided, or standalone)
   def new
     if params[:grandparent_id]
       @grandparent = Grandparent.find(params[:grandparent_id])
@@ -16,6 +19,7 @@ class ParentsController < ApplicationController
     end
   end
 
+  # Save the new parent to the database
   def create
     if params[:grandparent_id]
       @grandparent = Grandparent.find(params[:grandparent_id])
@@ -31,10 +35,12 @@ class ParentsController < ApplicationController
     end
   end
 
+  # Render the form to edit an existing parent
   def edit
     @parent = Parent.find(params[:id])
   end
 
+  # Save changes to the database
   def update
     @parent = Parent.find(params[:id])
 
@@ -45,6 +51,7 @@ class ParentsController < ApplicationController
     end
   end
 
+  # Delete the parent and redirect back to its grandparent or the parents list
   def destroy
     @parent = Parent.find(params[:id])
     grandparent = @parent.grandparent
@@ -59,6 +66,7 @@ class ParentsController < ApplicationController
 
   private
 
+  # Only allow trusted form fields
   def parent_params
     params.require(:parent).permit(:name, :age, :grandparent_id)
   end
