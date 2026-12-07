@@ -1,0 +1,6 @@
+<h1>New Parent</h1>
+
+<%= render "form", grandparent: @grandparent, parent: @parent %>
+
+<br>
+<%= link_to "Back", @grandparent || parents_path %>

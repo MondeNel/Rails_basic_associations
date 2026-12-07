@@ -1,0 +1,15 @@
+<h1>All Parents</h1>
+
+<%= link_to "New Standalone Parent", new_parent_path %> |
+<%= link_to "Back to Grandparents", grandparents_path %>
+
+<ul>
+  <% @parents.each do |parent| %>
+    <li>
+      <%= link_to parent.name, parent %> (Age: <%= parent.age %>)
+      <% if parent.grandparent %>
+        — Grandparent: <%= link_to parent.grandparent.name, parent.grandparent %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>
