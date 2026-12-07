@@ -1,6 +1,9 @@
+# app/models/parent.rb
 class Parent < ApplicationRecord
   belongs_to :grandparent, optional: true
-  has_many :children, dependent: :destroy # when a parent gets deleted, all the children of that parent would also be deleted
+  has_many :children, dependent: :destroy
 
   validates :name, presence: true
+
+  broadcasts_refreshes
 end

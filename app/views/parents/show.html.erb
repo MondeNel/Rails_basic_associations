@@ -1,3 +1,6 @@
+<%# Listen for real-time updates to this parent across open screens %>
+<%= turbo_stream_from @parent %>
+
 <h1><%= @parent.name %></h1>
 <p>Age: <%= @parent.age %></p>
 
