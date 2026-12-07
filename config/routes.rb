@@ -7,6 +7,5 @@ Rails.application.routes.draw do
     end
   end
 
-  # Allows viewing all parents or creating a standalone parent (since grandparent_id is optional)
-  resources :parents, only: %i[index new create]
+  resources :parents, only: [ :index, :new, :create ]
 end

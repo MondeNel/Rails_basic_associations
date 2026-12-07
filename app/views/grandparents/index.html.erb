@@ -1,0 +1,12 @@
+<h1>Grandparents</h1>
+
+<%= link_to "New Grandparent", new_grandparent_path %> |
+<%= link_to "View All Parents", parents_path %>
+
+<ul>
+  <% @grandparents.each do |grandparent| %>
+    <li>
+      <%= link_to grandparent.name, grandparent %> (Age: <%= grandparent.age %>)
+    </li>
+  <% end %>
+</ul>

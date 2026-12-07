@@ -1,0 +1,20 @@
+<h1><%= @grandparent.name %></h1>
+<p>Age: <%= @grandparent.age %></p>
+
+<%# Turbo Drive handles DELETE requests via data-turbo-method %>
+<%= link_to "Edit", edit_grandparent_path(@grandparent) %> |
+<%= link_to "Delete", @grandparent, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %> |
+<%= link_to "Back to Grandparents", grandparents_path %>
+
+<hr>
+
+<h2>Parents</h2>
+<%= link_to "Add Parent", new_grandparent_parent_path(@grandparent) %>
+
+<ul>
+  <% @grandparent.parents.each do |parent| %>
+    <li>
+      <%= link_to parent.name, parent %> (Age: <%= parent.age %>)
+    </li>
+  <% end %>
+</ul>

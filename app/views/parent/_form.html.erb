@@ -1,0 +1,37 @@
+<%# Shared form used by both new and edit views %>
+<%= form_with(model: [grandparent, parent]) do |form| %>
+
+  <%# Display validation errors if saving fails %>
+  <% if parent.errors.any? %>
+    <div style="color: red;">
+      <h4><%= pluralize(parent.errors.count, "error") %> prevented saving:</h4>
+      <ul>
+        <% parent.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :age %><br>
+    <%= form.number_field :age %>
+  </div>
+
+  <%# Allow picking or changing a Grandparent when not locked to one in the URL %>
+  <% unless grandparent %>
+    <div>
+      <%= form.label :grandparent_id, "Grandparent (Optional)" %><br>
+      <%= form.collection_select :grandparent_id, Grandparent.all, :id, :name, include_blank: "None" %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
