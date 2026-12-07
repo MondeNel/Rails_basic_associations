@@ -1,9 +1,5 @@
 <h1>All Parents</h1>
 
-<%= link_to "New Standalone Parent", new_parent_path %> |
-<%= link_to "View All Children", children_path %> |
-<%= link_to "Back to Grandparents", grandparents_path %>
-
 <ul>
   <% @parents.each do |parent| %>
     <li>

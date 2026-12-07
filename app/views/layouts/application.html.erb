@@ -1,0 +1,14 @@
+<body>
+  <nav>
+    <%= link_to "Grandparents", grandparents_path %> |
+    <%= link_to "Parents", parents_path %> |
+    <%= link_to "Children", children_path %>
+  </nav>
+  <hr>
+
+  <% if notice %>
+    <p style="color: green;"><%= notice %></p>
+  <% end %>
+
+  <%= yield %>
+</body>
