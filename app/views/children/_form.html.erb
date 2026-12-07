@@ -1,0 +1,36 @@
+<%# Shared form used by both new and edit views %>
+<%= form_with(model: [parent, child]) do |form| %>
+
+  <% if child.errors.any? %>
+    <div style="color: red;">
+      <h4><%= pluralize(child.errors.count, "error") %> prevented saving:</h4>
+      <ul>
+        <% child.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :age %><br>
+    <%= form.number_field :age %>
+  </div>
+
+  <%# Show Parent dropdown when creating/editing outside a parent's nested URL %>
+  <% unless parent %>
+    <div>
+      <%= form.label :parent_id, "Parent" %><br>
+      <%= form.collection_select :parent_id, Parent.all, :id, :name, prompt: "Select a Parent" %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

@@ -1,0 +1,14 @@
+<h1>All Children</h1>
+
+<%= link_to "New Child", new_child_path %> |
+<%= link_to "View All Parents", parents_path %> |
+<%= link_to "Back to Grandparents", grandparents_path %>
+
+<ul>
+  <% @children.each do |child| %>
+    <li>
+      <%= link_to child.name, child %> (Age: <%= child.age %>)
+      — Parent: <%= link_to child.parent.name, child.parent %>
+    </li>
+  <% end %>
+</ul>

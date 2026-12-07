@@ -1,0 +1,6 @@
+<h1><%= @parent ? "New Child for #{@parent.name}" : "New Child" %></h1>
+
+<%= render "form", parent: @parent, child: @child %>
+
+<br>
+<%= link_to "Back", @parent || children_path %>

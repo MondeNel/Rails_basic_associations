@@ -1,19 +1,32 @@
 class ChildrenController < ApplicationController
+  # List all children
+  def index
+    @children = Child.all
+  end
+
   # Show one child
   def show
     @child = Child.find(params[:id])
   end
 
-  # Render form for a new child belonging to a parent
+  # Render form (under a parent if provided, or with a parent dropdown)
   def new
-    @parent = Parent.find(params[:parent_id])
-    @child = @parent.children.new
+    if params[:parent_id]
+      @parent = Parent.find(params[:parent_id])
+      @child = @parent.children.new
+    else
+      @child = Child.new
+    end
   end
 
   # Save the new child to the database
   def create
-    @parent = Parent.find(params[:parent_id])
-    @child = @parent.children.new(child_params)
+    if params[:parent_id]
+      @parent = Parent.find(params[:parent_id])
+      @child = @parent.children.new(child_params)
+    else
+      @child = Child.new(child_params)
+    end
 
     if @child.save
       redirect_to @child, notice: "Child was successfully created."
@@ -51,6 +64,6 @@ class ChildrenController < ApplicationController
 
   # Only allow trusted form fields
   def child_params
-    params.require(:child).permit(:name, :age)
+    params.require(:child).permit(:name, :age, :parent_id)
   end
 end
